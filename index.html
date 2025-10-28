@@ -4,54 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>E-Dong AI</title>
-    <!-- We'll use Tailwind CSS for rapid and responsive styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Link to our external stylesheet -->
+    
     <link rel="stylesheet" href="style.css">
+    
+    <script src="script.js" defer></script>
 </head>
-<body class="bg-gray-900 flex items-center justify-center min-h-screen">
+<body>
 
-    <!-- Main Chat Container -->
-    <!-- Added w-full for full width on small screens, max-w-md caps it on larger screens -->
-    <div class="w-full max-w-md mx-auto bg-[#1e1c3a] rounded-3xl shadow-2xl overflow-hidden flex flex-col" style="height: 100vh; max-height: 90vh;"> 
+    <div class="chat-container"> 
 
-        <!-- Header -->
-        <header class="bg-gradient-to-r from-[#3a3768] to-[#2a2850] p-4 flex justify-between items-center shadow-lg text-white">
-            <!-- Logo Placeholder -->
-            <div class="w-9 h-9 bg-blue-400 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+        <header class="chat-header">
+            <div class="logo">
                 E-D
             </div>
             
-            <!-- Title -->
-            <h1 class="text-xl font-bold">E-Dong AI</h1>
+            <h1 class="chat-title">E-Dong AI</h1>
             
-            <!-- Notification Button -->
-            <button id="notification-btn" class="relative p-2 rounded-full hover:bg-white/10 transition-colors">
+            <button id="notification-btn" class="notification-button">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-4-5.659V5a2 2 0 10-4 0v.341A6 6 0 006 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                 </svg>
-                <!-- Notification Count -->
-                <span id="notification-count" class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center border-2 border-[#1e1c3a]">
+                
+                <span id="notification-count" class="notification-badge">
                     1
                 </span>
             </button>
         </header>
 
-        <!-- Notification Panel (Will be populated by JS) -->
-        <div id="notification-panel" class="hidden bg-white/5 p-4 border-b-2 border-white/10 overflow-y-auto" style="max-height: 200px;">
-            <!-- Notifications will be dynamically inserted here -->
-        </div>
+        <div id="notification-panel" class="notification-panel hidden" style="max-height: 200px;">
+            </div>
 
-        <!-- Chat Area -->
-        <main id="chat-area" class="flex-1 p-4 overflow-y-auto space-y-4">
-            <!-- Messages will be dynamically added here -->
-        </main>
+        <main id="chat-area" class="chat-area">
+            </main>
 
-        <!-- Input Footer -->
-        <footer class="p-4 bg-gradient-to-r from-[#3a3768] to-[#2a2850] shadow-inner">
-            <div class="flex items-center bg-[#1e1c3a] rounded-full p-2">
-                <input type="text" id="chat-input" placeholder="Type your message..." class="flex-1 bg-transparent text-white px-4 py-2 border-none outline-none placeholder-gray-400">
-                <button id="send-btn" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-full p-3 ml-2 hover:from-blue-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 flex-shrink-0">
+        <footer class="chat-footer">
+            <div class="input-wrapper">
+                <input type="text" id="chat-input" placeholder="Type your message..." class="chat-input">
+                <button id="send-btn" class="send-button">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                     </svg>
@@ -60,8 +49,5 @@
         </footer>
     </div>
 
-    <!-- Link to our external script file. 'defer' ensures it runs after the HTML is parsed. -->
-    <script src="script.js" defer></script>
 </body>
 </html>
-
