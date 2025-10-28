@@ -1,0 +1,52 @@
+/* Custom font and scrollbar for a cleaner look */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Custom scrollbar for the chat area */
+#chat-area::-webkit-scrollbar {
+    width: 6px;
+}
+#chat-area::-webkit-scrollbar-track {
+    background: #2c2a4a; /* A darker shade for the track */
+    border-radius: 10px;
+}
+#chat-area::-webkit-scrollbar-thumb {
+    background-color: #5a5580; /* A contrasting color for the thumb */
+    border-radius: 10px;
+    border: 2px solid #2c2a4a; /* Creates padding around thumb */
+}
+
+/* Custom scrollbar for the notification panel */
+#notification-panel::-webkit-scrollbar {
+    width: 6px;
+}
+#notification-panel::-webkit-scrollbar-track {
+    background: #1e1c3a; 
+    border-radius: 10px;
+}
+#notification-panel::-webkit-scrollbar-thumb {
+    background-color: #4a4570;
+    border-radius: 10px;
+}
+
+/* Animation for highlighting a message when clicked from notifications */
+.message-highlight {
+    /* We use box-shadow for a glow effect that doesn't affect layout */
+    animation: highlight-glow 2s ease-out;
+}
+
+@keyframes highlight-glow {
+    0% {
+        box-shadow: 0 0 0 0px rgba(96, 165, 250, 0); /* transparent blue */
+    }
+    50% {
+        box-shadow: 0 0 15px 5px rgba(96, 165, 250, 0.5); /* glowing blue */
+    }
+    100% {
+        box-shadow: 0 0 0 0px rgba(96, 165, 250, 0);
+    }
+}
+
